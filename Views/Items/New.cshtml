@@ -1,0 +1,65 @@
+﻿@model Item
+@{
+    ViewData["Title"] = "New";
+}
+
+<form method="post" enctype="multipart/form-data">
+
+    <div class="border p-3 mt-4">
+        <div class="row pb-2">
+            <h2 class="text-primary">Add New Item</h2>
+            <hr />
+        </div>
+        <div>
+            <label class="col-form-label mt-4" asp-for="Name"></label>
+            <input type="text" placeholder="Item Name" id="inputName" asp-for="Name" class="form-control" style="width:400px" />
+            <span asp-validation-for="Name" class="text-danger"></span>
+            
+        </div>
+        <div>
+            <label class="col-form-label mt-4" asp-for="Price"></label>
+            <input type="text" placeholder="Item Price" id="inputPrice" asp-for="Price" class="form-control" style="width:400px"> 
+            <span asp-validation-for="Price" class="text-danger"></span>
+
+        </div>
+        <div>
+            <label class="col-form-label mt-4" asp-for="CategoryId"></label>
+            <select asp-for="CategoryId" class="form-control" asp-items="@ViewBag.CategoryList">
+            </select>
+            <span asp-validation-for="CategoryId" class="text-danger"></span>
+        </div>
+
+        <div>
+            <label class="col-form-label mt-4" asp-for="imagePath"></label>
+            <input type="file" asp-for="clientFile" onchange="loadFile(event)" />
+            <img id="myImg" style="height:200px; width:200px" />
+        </div>
+
+        <br />
+        <hr />
+
+        <div>
+            <button type="submit" class="btn btn-success mt-4" style="width:150px">Save</button>
+
+
+			<a asp-controller="Items" asp-action="Index" class="btn btn-primary mt-4" style="width:150px">Return to Items</a>
+
+        </div>
+
+    </div>
+
+</form>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+    <script>
+        var loadFile = function (event) {
+            var reader = new FileReader();
+            reader.onload = function () {
+                var myImg = document.getElementById('myImg');
+                myImg.src = reader.result;
+            }
+            reader.readAsDataURL(event.target.files[0]);
+        }
+    </script>
+}

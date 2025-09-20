@@ -1,0 +1,28 @@
+﻿@if (TempData["SuccessfulAdd"] != null)
+{
+    <div class="alert alert-dismissible alert-success">
+        <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+        @TempData["SuccessfulAdd"]
+
+</div> 
+}
+
+@if (TempData["SuccessfulEdit"] != null)
+{
+    <div class="alert alert-dismissible alert-warning">
+        <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+        @TempData["SuccessfulEdit"]
+
+    </div>
+
+}
+
+@if (TempData["SuccessfulDelete"] != null)
+{
+    <div class="alert alert-dismissible alert-danger">
+        <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+        @TempData["SuccessfulDelete"]
+
+    </div>
+
+}

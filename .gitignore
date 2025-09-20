@@ -1,0 +1,35 @@
+# Visual Studio / .NET
+.vs/
+.vscode/
+*.suo
+*.user
+*.userosscache
+*.sln.docstates
+
+# Build results
+bin/
+obj/
+out/
+artifacts/
+
+# NuGet
+*.nupkg
+packages/
+*.snupkg
+*.nuspec
+
+# Publish / runtime
+publish/
+wwwroot/lib/
+node_modules/
+
+# Logs, databases, OS files
+*.log
+*.db
+*.db-shm
+*.db-wal
+*.DS_Store
+Thumbs.db
+
+# other
+ScaffoldingReadMe.txt

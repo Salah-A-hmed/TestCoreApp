@@ -1,0 +1,92 @@
+﻿@model IEnumerable<TestCoreApp.Models.Employee>
+@addTagHelper *, Microsoft.AspNetCore.Mvc.TagHelpers
+
+@{
+    ViewData["Title"] = "Index";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+
+}
+
+<div class="container p-3">
+    <partial name="_Notifications" />
+
+
+    <div class="row pt-4">
+        <div class="col-6">
+            <h2 class="text-primary">Employees View</h2>
+        </div>
+        <div class="col-6 text-end">
+            <a asp-controller="Employees" asp-action="Create" class="btn btn-primary">
+                Add New Employee
+            </a>
+        </div>
+    </div>
+
+    <div class="row pt-4">
+
+        <table class="table table-hover" style="width:100%">
+            <thead>
+                <tr class="table-primary ">
+                    <th scope="col">
+                        @Html.DisplayNameFor(model => model.EmployeeName)
+                    </th>
+                    <th scope="col">
+                        @Html.DisplayNameFor(model => model.EmployeePhone)
+                    </th>
+                    <th scope="col">
+                        @Html.DisplayNameFor(model => model.EmployeeEmail)
+                    </th>
+                    <th scope="col">
+                        @Html.DisplayNameFor(model => model.EmployeeAge)
+                    </th>
+                    <th scope="col">
+                        @Html.DisplayNameFor(model => model.EmployeeSalary)
+                    </th>
+                    <th scope="col">
+                    </th>
+                </tr>
+            </thead>
+            <tbody>
+                @foreach (var item in Model)
+                {
+                    <tr class="table-secondary ">
+                        <td scope="row" width="15%">
+                            @Html.DisplayFor(modelItem => item.EmployeeName)
+                        </td>
+                        <td width="15%">
+                            @Html.DisplayFor(modelItem => item.EmployeePhone)
+                        </td>
+                        <td width="15%">
+                            @Html.DisplayFor(modelItem => item.EmployeeEmail)
+                        </td>
+                        <td width="15%">
+                            @Html.DisplayFor(modelItem => item.EmployeeAge)
+                        </td>
+                        <td width="15%">
+                            @Html.DisplayFor(modelItem => item.EmployeeSalary)
+                        </td>
+                        <td>
+                            <a asp-controller="Employees" asp-action="Edit" asp-route-Id="@item.Id" class="btn btn-outline-warning">
+                                <i class="bi bi-pencil"></i>
+							</a> 
+                            &nbsp;
+							<a asp-controller="Employees" asp-action="Details" asp-route-Id="@item.Id" class="btn btn-outline-info">
+								<i class="bi bi-info-circle"></i>
+							</a>
+                            &nbsp;
+                            <a asp-controller="Employees" asp-action="Delete" asp-route-Id="@item.Id" class="btn btn-outline-danger">
+                                <i class="bi bi-trash3"></i>
+                            </a>
+                        </td>
+
+                    </tr>
+                }
+            </tbody>
+        </table>
+    </div>
+
+</div>
+
+
+
+            
